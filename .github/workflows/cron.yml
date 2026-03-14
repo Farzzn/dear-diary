@@ -1,0 +1,16 @@
+name: Daily Diary Reminder
+
+on:
+  schedule:
+    # Runs at 14:30 UTC every day (which is exactly 8:00 PM IST)
+    - cron: '30 14 * * *'
+  workflow_dispatch: # Allows you to run it manually from the GitHub UI for testing
+
+jobs:
+  ping-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hit Next.js Cron Endpoint
+        run: |
+          curl -X GET "https://rodger-unapprehending-javion.ngrok-free.dev/api/cron" \
+          -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
