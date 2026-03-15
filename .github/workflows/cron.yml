@@ -12,5 +12,5 @@ jobs:
     steps:
       - name: Hit Next.js Cron Endpoint
         run: |
-          curl -X GET "https://rodger-unapprehending-javion.ngrok-free.dev/api/cron" \
+          curl -X GET "https://dear-diary-ai-coral.vercel.app/api/cron" \
           -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
